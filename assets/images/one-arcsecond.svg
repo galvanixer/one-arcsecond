@@ -1,0 +1,40 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="100"
+  height="100"
+  viewBox="0 0 100 100"
+>
+  <g fill="none" stroke="#5A3FD6" stroke-width="9">
+    <path
+      d="M43.44 18.79 A80 80 0 0 1 53.74 24.68 M75.32 46.26 A80 80 0 0 1 81.21 56.56"
+      opacity=".55"
+    />
+    <path
+      d="M29.71 13.73 A80 80 0 0 1 40.9 17.64 M82.36 59.1 A80 80 0 0 1 86.27 70.29"
+      opacity=".38"
+    />
+    <path
+      d="M17.36 11.44 A80 80 0 0 1 27 13.05 M86.95 73 A80 80 0 0 1 88.56 82.64"
+      opacity=".24"
+    />
+    <path
+      d="M7.6 11.01 A80 80 0 0 1 14.58 11.19 M88.81 85.42 A80 80 0 0 1 88.99 92.4"
+      opacity=".13"
+    />
+    <path d="M56.02 26.28 A80 80 0 0 1 73.72 43.98" stroke-width="12" />
+  </g>
+  <path
+    d="M9 91 L50.4 37.05 A68 68 0 0 1 62.95 49.6 Z"
+    fill="#5A3FD6"
+    opacity=".22"
+  />
+  <path
+    d="M50.4 37.05 L9 91 L62.95 49.6"
+    fill="none"
+    stroke="#5A3FD6"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="9" cy="91" r="6" fill="#5A3FD6" />
+</svg>

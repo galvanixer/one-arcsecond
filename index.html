@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="One Arcsecond — developing optical communication technologies for connected spacecraft."
+    />
+    <title>One Arcsecond — Connecting space through light</title>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/css/site.css" />
+    <link rel="stylesheet" href="./assets/css/site-review.css" />
+    <script src="./assets/js/hardware-scene.js" defer></script>
+    <script src="./assets/js/site.js" defer></script>
+  </head>
+  <body>
+    <div id="site">
+      <a class="skip-link" href="#main" data-skip-navigation>Skip to content</a>
+      <div class="topbar">
+        <header class="head wrap">
+          <a
+            class="brand"
+            href="#home"
+            data-page="home"
+            aria-label="One Arcsecond home"
+          >
+            <img
+              class="brand-mark"
+              src="./assets/images/one-arcsecond.svg"
+              alt=""
+              width="34"
+              height="34"
+            />
+            One Arcsecond
+          </a>
+          <nav class="nav" aria-label="Main navigation">
+            <a href="#technology" data-page="technology">Technology</a>
+            <a href="#science" data-page="science">Science</a>
+            <a href="#journal" data-page="journal">Journal</a>
+            <a href="#company" data-page="company">Company</a>
+          </nav>
+          <div class="tools">
+            <button
+              id="searchbtn"
+              class="iconbtn desktop-search"
+              aria-label="Search"
+              aria-controls="search"
+              aria-expanded="false"
+              data-search-toggle
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="6.5" />
+                <path d="M15 15L21 21" />
+              </svg>
+            </button>
+            <button
+              id="theme"
+              class="iconbtn"
+              aria-label="Switch light or dark theme"
+            ></button>
+            <a
+              class="connect desktop-connect"
+              href="#contact"
+              data-page="contact"
+            >
+              Connect
+            </a>
+            <button
+              id="menu"
+              class="iconbtn menu"
+              aria-label="Navigation menu"
+              aria-controls="mobile"
+              aria-expanded="false"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path class="menu-icon-open" d="M3 7H21M3 12H21M3 17H21" />
+                <path class="menu-icon-close" d="M5 5L19 19M19 5L5 19" />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <nav class="mobile-nav" id="mobile" aria-label="Mobile navigation">
+          <div class="mobile-links">
+            <a href="#home" data-page="home">Home</a>
+            <a href="#technology" data-page="technology">Technology</a>
+            <a href="#science" data-page="science">Science</a>
+            <a href="#journal" data-page="journal">Journal</a>
+            <a href="#company" data-page="company">Company</a>
+            <a href="#careers" data-page="careers">Careers</a>
+          </div>
+          <div class="mobile-actions">
+            <button
+              type="button"
+              class="connect"
+              aria-controls="search"
+              aria-expanded="false"
+              data-search-toggle
+              data-close-menu
+            >
+              Search
+            </button>
+            <a class="connect" href="#contact" data-page="contact">
+              Connect
+            </a>
+          </div>
+        </nav>
+        <div
+          class="search"
+          id="search"
+          role="search"
+          data-search-after-input
+          hidden
+        >
+          <div class="search-controls">
+            <input
+              type="search"
+              id="query"
+              placeholder="Search pages and articles"
+              aria-label="Search pages and articles"
+              aria-controls="results"
+            />
+            <button class="connect" type="button" data-search-close>Close</button>
+          </div>
+          <div id="results" class="search-results" aria-live="polite"></div>
+        </div>
+      </div>
+      <main id="main" tabindex="-1" data-story-home>
+        <noscript>
+          <section class="pagehead wrap">
+            <h1>Connecting space through light.</h1>
+            <p>
+              One Arcsecond develops optical communication technologies for
+              connected spacecraft.
+            </p>
+            <p>
+              Enable JavaScript to explore the website and its science
+              experiments.
+            </p>
+          </section>
+        </noscript>
+      </main>
+      <footer class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="#home" data-page="home">
+              <img
+                class="brand-mark"
+                src="./assets/images/one-arcsecond.svg"
+                alt=""
+                width="30"
+                height="30"
+              />
+              One Arcsecond
+            </a>
+            <div class="m muted footer-tagline">
+              Precision beyond the visible.
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#technology" data-page="technology">Technology</a>
+            <a href="#science" data-page="science">Science</a>
+            <a href="#journal" data-page="journal">Journal</a>
+            <a href="#company" data-page="company">Company</a>
+            <a href="#careers" data-page="careers">Careers</a>
+            <a href="#contact" data-page="contact">Connect</a>
+          </nav>
+        </div>
+        <div class="footer-bottom m muted">
+          <span>One Arcsecond</span>
+          <span class="formula">1″ ≈ 4.848 × 10⁻⁶ rad</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
