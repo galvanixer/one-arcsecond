@@ -14,10 +14,11 @@
     navigationLinks = root.querySelectorAll(
       ".nav a, .mobile-nav a, .desktop-connect",
     );
+  const imageBase = new URL("../images/", document.currentScript.src);
   const heroSatellitePath = (appearance) =>
-    `./assets/images/hero-satellite-${appearance === "dark" ? "dark" : "light"}.svg`;
+    new URL(`hero-satellite-${appearance === "dark" ? "dark" : "light"}.svg`, imageBase).href;
   const networkPath = (appearance, layout = "") =>
-    `./assets/images/network-architecture${layout}-${appearance === "dark" ? "dark" : "light"}.svg`;
+    new URL(`network-architecture${layout}-${appearance === "dark" ? "dark" : "light"}.svg`, imageBase).href;
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
     const network = $("network-figure");

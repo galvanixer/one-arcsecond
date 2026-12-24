@@ -1,0 +1,28 @@
+.DS_Store
+
+# Local website tryouts and working notes
+/archive/
+/DESIGN_PHILOSOPHY.md
+/HOME_PAGE_CONTENT.md
+/HOME_PAGE_STRUCTURE.md
+
+# Local illustration export scripts
+/scripts/export-hero-satellite.cjs
+/scripts/export-network-architecture.cjs
+
+# Illustrations outside the five-object science viewer
+/assets/images/one-arcsecond-objects/alphonso-mango-*.svg
+/assets/images/one-arcsecond-objects/banyan-tree-*.svg
+/assets/images/one-arcsecond-objects/basmati-rice-*.svg
+/assets/images/one-arcsecond-objects/chenab-railway-bridge-*.svg
+/assets/images/one-arcsecond-objects/cricket-ball-*.svg
+/assets/images/one-arcsecond-objects/cricket-bat-*.svg
+/assets/images/one-arcsecond-objects/indian-elephant-*.svg
+/assets/images/one-arcsecond-objects/indian-lotus-*.svg
+/assets/images/one-arcsecond-objects/indian-railway-coach-*.svg
+/assets/images/one-arcsecond-objects/ins-vikrant-*.svg
+/assets/images/one-arcsecond-objects/mulberry-silk-fibre-*.svg
+/assets/images/one-arcsecond-objects/mustard-seed-*.svg
+/assets/images/one-arcsecond-objects/sitar-*.svg
+/assets/images/one-arcsecond-objects/tabla-*.svg
+/assets/images/one-arcsecond-objects/taj-mahal-*.svg
