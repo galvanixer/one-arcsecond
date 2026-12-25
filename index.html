@@ -9,12 +9,12 @@
     />
     <title>One Arcsecond — Connecting space through light</title>
     <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./assets/css/site.css?v=2026-12-25-19" />
-    <link rel="stylesheet" href="./assets/css/site-review.css?v=2026-12-25-19" />
-    <link rel="stylesheet" href="./assets/css/home-version2.css?v=2026-12-25-19" />
-    <script src="./assets/js/hardware-scene.js?v=2026-12-25-19" defer></script>
-    <script src="./assets/js/site.js?v=2026-12-25-19" defer></script>
-    <script src="./assets/js/home-version2.js?v=2026-12-25-19" defer></script>
+    <link rel="stylesheet" href="./assets/css/site.css?v=2026-12-25-23" />
+    <link rel="stylesheet" href="./assets/css/site-review.css?v=2026-12-25-23" />
+    <link rel="stylesheet" href="./assets/css/home-version2.css?v=2026-12-25-23" />
+    <script src="./assets/js/hardware-scene.js?v=2026-12-25-23" defer></script>
+    <script src="./assets/js/site.js?v=2026-12-25-23" defer></script>
+    <script src="./assets/js/home-version2.js?v=2026-12-25-23" defer></script>
   </head>
   <body>
     <div id="site">
@@ -172,9 +172,10 @@
               <span class="accent">light.</span>
             </h1>
             <p>
-              Satellites collect huge amounts of data, but struggle to get it
-              down to Earth. We are building optical terminals that let
-              spacecraft pass data to each other on beams of light.
+              A satellite circles Earth about every 100 minutes, but may have
+              only 10 minutes to send down everything it collects, so we are
+              building optical terminals that let spacecraft pass data to each
+              other on beams of light.
             </p>
             <a class="v2-button" href="./terminals.html">
               Explore our terminals
@@ -205,14 +206,6 @@
               <span>NTS</span>
             </div>
           </div>
-        </section>
-        <section class="v2-hero-note wrap">
-          <details class="v2-science" open>
-            <summary>The science</summary>
-            <p>
-              A satellite in low Earth orbit circles the planet about every 100 minutes, and may have only 10 of them to send its data to the ground.
-            </p>
-          </details>
         </section>
 
         <nav class="jump" id="jump" aria-label="On this page">
@@ -316,12 +309,6 @@
           <div class="v2-closing">
             <p>But a beam that narrow has to be <strong>aimed</strong>. That is what our terminals are for.</p>
           </div>
-          <details class="v2-science" open>
-            <summary>The science</summary>
-            <p>
-              Every beam spreads as it travels, and longer waves spread more. A 26 GHz radio wave is about 11.5 mm long. The laser's light waves are more than 7,000 times shorter, so its beam stays more than 7,000 times narrower.
-            </p>
-          </details>
         </section>
 
         <!-- 3. ISL-H, then 4. the other terminals -->
@@ -334,7 +321,9 @@
                 <p class="v2-lead">
                   Every link needs a terminal at each end. ISL&#8209;H is ours: it
                   finds another spacecraft, locks on to it, and exchanges data
-                  through a beam of light.
+                  through a beam of light. Its partner keeps moving while the
+                  light travels, so ISL&#8209;H has to aim about 10 arcseconds
+                  ahead of where it sees it.
                 </p>
               </div>
               <table class="v2-specs">
@@ -409,12 +398,6 @@
               </figcaption>
             </figure>
           </div>
-          <details class="v2-science" open>
-            <summary>The science</summary>
-            <p>
-              The other spacecraft keeps moving while the light is on its way. If it crosses at 7.6 km/s, a typical speed in low orbit, the terminal has to send its beam about 10 arcseconds ahead of where it sees its partner.
-            </p>
-          </details>
           <div class="v2-range">
             <div class="m accent">Product family <span class="muted">/ Planned</span></div>
             <h3 class="v2-range-title">One foundation, four more products.</h3>
@@ -598,12 +581,12 @@
             <picture class="only-light">
               <source
                 media="(max-width: 760px)"
-                srcset="./assets/images/network-architecture-phone-light.svg?v=2026-12-25-19"
+                srcset="./assets/images/network-architecture-phone-light.svg?v=2026-12-25-23"
                 width="390"
                 height="620"
               />
               <img
-                src="./assets/images/network-architecture-light.svg?v=2026-12-25-19"
+                src="./assets/images/network-architecture-light.svg?v=2026-12-25-23"
                 width="1200"
                 height="760"
                 loading="lazy"
@@ -613,12 +596,12 @@
             <picture class="only-dark">
               <source
                 media="(max-width: 760px)"
-                srcset="./assets/images/network-architecture-phone-dark.svg?v=2026-12-25-19"
+                srcset="./assets/images/network-architecture-phone-dark.svg?v=2026-12-25-23"
                 width="390"
                 height="620"
               />
               <img
-                src="./assets/images/network-architecture-dark.svg?v=2026-12-25-19"
+                src="./assets/images/network-architecture-dark.svg?v=2026-12-25-23"
                 width="1200"
                 height="760"
                 loading="lazy"
@@ -629,13 +612,16 @@
               <span>Fig. 04 / Network architecture</span>
               <span>Our vision, schematic</span>
             </figcaption>
-          </figure>
-          <details class="v2-science" open>
-            <summary>The science</summary>
-            <p>
-              The first laser relays already work in orbit today. Europe's data relay system has reported 50,000 laser links between satellites. Without a relay, the data could wait up to 90 minutes.
+            <p class="v2-objects-note v2-figure-note">
+              Note: The first laser relays already work in orbit. Europe's has
+              reported 75,000 links between <span class="v2-sourced">satellites.<a class="v2-source"
+                href="https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Relay_system_speeds_vital_data_flow_with_75_000_links"
+                target="_blank"
+                rel="noopener"
+                aria-label="Source: European Space Agency on the European Data Relay System (opens in a new tab)"
+                ><sup aria-hidden="true">†</sup></a></span>
             </p>
-          </details>
+          </figure>
         </section>
 
         <!-- 7. Journal and contact -->

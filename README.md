@@ -22,7 +22,7 @@ Version Two is a static HTML, CSS and JavaScript website about One Arcsecond's w
 - [`assets/css/site.css`](assets/css/site.css) contains layout, theme and responsive styles.
 - [`assets/css/site-review.css`](assets/css/site-review.css) adds styles for the shared page layouts.
 - [`assets/css/home-version2.css`](assets/css/home-version2.css) styles the Version Two homepage and object viewer.
-- The links to the CSS and JS files end in a version tag, such as `?v=2026-12-25-19`. Change it in all five pages whenever one of those files changes, so that browsers load the new version.
+- The links to the CSS and JS files end in a version tag, such as `?v=2026-12-25-23`. Change it in all five pages whenever one of those files changes, so that browsers load the new version.
 - [`assets/css/pages.css`](assets/css/pages.css) adds the styles that these separate pages share. [`terminals.css`](assets/css/terminals.css), [`company.css`](assets/css/company.css), [`careers.css`](assets/css/careers.css) and [`connect.css`](assets/css/connect.css) hold what only one of them uses.
 - Founder photos are in `assets/images/founders/`: black and white, 440 x 550 pixels.
 - [`assets/js/site.js`](assets/js/site.js) contains page and article content, navigation, search, calculators and inline SVG illustrations. The illustrations use the page's theme colors.

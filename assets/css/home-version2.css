@@ -26,8 +26,7 @@
   white-space: nowrap;
 }
 
-/* The grid belongs to the whole hero, so it can reach past the drawing. It
-   fades only near its edges. */
+/* The grid belongs to the whole hero and fades only near its edges. */
 .v2-hero .figure::before {
   content: none;
 }
@@ -36,7 +35,7 @@
   --grid: color-mix(in srgb, var(--line) 55%, var(--bg));
   content: "";
   position: absolute;
-  inset: 0 0 clamp(-110px, -6cqw, -60px) 26%;
+  inset: 0 0 0 26%;
   background-image:
     linear-gradient(to right, var(--grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
@@ -120,11 +119,6 @@
   }
 }
 
-.v2-hero-note {
-  position: relative;
-  padding-bottom: clamp(24px, 3cqw, 48px);
-}
-
 .v2-section {
   padding-block: clamp(56px, 7cqw, 112px);
   scroll-margin-top: 10px;
@@ -171,10 +165,6 @@
   margin-top: clamp(24px, 2.6cqw, 40px);
   padding-left: 18px;
   border-left: 1px solid var(--accent);
-}
-
-.v2-hero-note .v2-science {
-  margin-top: 0;
 }
 
 .v2-science summary {
@@ -362,6 +352,35 @@
 .v2-objects-note a {
   color: inherit;
   text-decoration: underline;
+}
+
+/* A note under a figure: one line where it fits, clear of the caption */
+.v2-figure-note {
+  max-width: none;
+  margin-top: clamp(28px, 2.8cqw, 40px);
+}
+
+/* A dagger that links to a source. The padding makes it easy to tap. */
+.v2-objects-note .v2-source {
+  display: inline-block;
+  margin: -12px -8px -12px -13px;
+  padding: 12px 14px;
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.v2-objects-note .v2-source:hover {
+  text-decoration: underline;
+}
+
+.v2-sourced {
+  white-space: nowrap;
+}
+
+.v2-source sup {
+  line-height: 0;
 }
 
 /* A large line that ends a section and leads to the next */
@@ -1323,7 +1342,7 @@
 
   /* Stacked layout: the grid starts under the words, behind the drawing. */
   .v2-hero::before {
-    inset: auto 0 -40px;
+    inset: auto 0 0;
     height: min(108cqw, 760px);
     -webkit-mask-image:
       linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
@@ -1333,9 +1352,8 @@
       linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
   }
 
-  .v2-hero-note,
   .v2-section,
-  .v2-hero-note ~ .story-journal,
+  .v2-hero ~ .story-journal,
   .v2-contact {
     padding-inline: 6%;
   }
