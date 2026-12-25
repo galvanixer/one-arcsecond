@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Careers at One Arcsecond: optics, pointing and control, electronics and algorithms for laser links between spacecraft."
+    />
+    <title>Careers | One Arcsecond</title>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/css/site.css?v=2026-12-25-19" />
+    <link rel="stylesheet" href="./assets/css/site-review.css?v=2026-12-25-19" />
+    <link rel="stylesheet" href="./assets/css/home-version2.css?v=2026-12-25-19" />
+    <link rel="stylesheet" href="./assets/css/pages.css?v=2026-12-25-19" />
+    <link rel="stylesheet" href="./assets/css/careers.css?v=2026-12-25-19" />
+    <script src="./assets/js/site.js?v=2026-12-25-19" defer></script>
+    <script src="./assets/js/home-version2.js?v=2026-12-25-19" defer></script>
+    <script src="./assets/js/careers.js?v=2026-12-25-19" defer></script>
+  </head>
+  <!-- data-separate-page tells site.js that this page has its own content.
+       The header and footer are copies of those in index.html. -->
+  <body data-separate-page="careers">
+    <div id="site">
+      <a class="skip-link" href="#main" data-skip-navigation>Skip to content</a>
+      <div class="topbar">
+        <header class="head wrap">
+          <a
+            class="brand"
+            href="./index.html"
+            aria-label="One Arcsecond home"
+          >
+            <img
+              class="brand-mark"
+              src="./assets/images/one-arcsecond.svg"
+              alt=""
+              width="34"
+              height="34"
+            />
+            One Arcsecond
+          </a>
+          <nav class="nav" aria-label="Main navigation">
+            <a href="./terminals.html">Terminals</a>
+            <a href="./company.html">Our story</a>
+            <a href="./index.html#journal">Journal</a>
+            <a href="./careers.html" aria-current="page">Careers</a>
+          </nav>
+          <div class="tools">
+            <button
+              id="searchbtn"
+              class="iconbtn desktop-search"
+              aria-label="Search"
+              aria-controls="search"
+              aria-expanded="false"
+              data-search-toggle
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="6.5" />
+                <path d="M15 15L21 21" />
+              </svg>
+            </button>
+            <button
+              id="theme"
+              class="iconbtn"
+              aria-label="Switch light or dark theme"
+            ></button>
+            <a
+              class="connect desktop-connect"
+              href="./connect.html"
+            >
+              Connect
+            </a>
+            <button
+              id="menu"
+              class="iconbtn menu"
+              aria-label="Navigation menu"
+              aria-controls="mobile"
+              aria-expanded="false"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path class="menu-icon-open" d="M3 7H21M3 12H21M3 17H21" />
+                <path class="menu-icon-close" d="M5 5L19 19M19 5L5 19" />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <nav class="mobile-nav" id="mobile" aria-label="Mobile navigation">
+          <div class="mobile-links">
+            <a href="./index.html">Home</a>
+            <a href="./terminals.html">Terminals</a>
+            <a href="./company.html">Our story</a>
+            <a href="./index.html#journal">Journal</a>
+            <a href="./careers.html" aria-current="page">Careers</a>
+          </div>
+          <div class="mobile-actions">
+            <button
+              type="button"
+              class="connect"
+              aria-controls="search"
+              aria-expanded="false"
+              data-search-toggle
+              data-close-menu
+            >
+              Search
+            </button>
+            <a class="connect" href="./connect.html">
+              Connect
+            </a>
+          </div>
+        </nav>
+        <div
+          class="search"
+          id="search"
+          role="search"
+          data-search-after-input
+          hidden
+        >
+          <div class="search-controls">
+            <input
+              type="search"
+              id="query"
+              placeholder="Search pages and articles"
+              aria-label="Search pages and articles"
+              aria-controls="results"
+            />
+            <button class="connect" type="button" data-search-close>Close</button>
+          </div>
+          <div id="results" class="search-results" aria-live="polite"></div>
+        </div>
+        <div class="jump-progress" id="jump-progress" aria-hidden="true" hidden></div>
+      </div>
+      <main id="main" tabindex="-1">
+        <div class="pagehead page-head wrap">
+          <div class="page-head-text">
+            <div class="m accent">04 / Careers</div>
+            <h1>Problems worth <span class="accent">solving.</span></h1>
+            <p>
+              We are building laser links between spacecraft. Every link is an
+              optics problem, a pointing problem, an electronics problem and a
+              computing problem, all at once.
+            </p>
+          </div>
+          <svg class="page-drawing" viewBox="0 0 640 400" role="img" aria-label="One laser beam, from the electronics that write data onto it, through a lens and off a steering mirror, up to a partner spacecraft moving along its predicted orbit">
+            <defs>
+              <pattern id="careers-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path class="is-grid" d="M32 0H0V32" />
+              </pattern>
+            </defs>
+            <rect class="is-field" width="640" height="400" fill="url(#careers-grid)" />
+            <path class="is-dashed" d="M300 118Q470 22 640 118" />
+            <path class="is-halo" data-halo d="M206 300L290 278H492V78H448V322H290Z" />
+            <path class="is-light" data-light d="M150 300H206L290 278H492V78M206 300L290 322H448V78" />
+            <rect class="is-body" x="30" y="262" width="120" height="76" />
+            <path class="is-light" d="M44 316V284H60V316H76V284H108V316H124V284H136" />
+            <path class="is-body" d="M290 262Q306 300 290 338Q274 300 290 262Z" />
+            <path class="is-body" data-mirror d="M430 340L510 260L520 270L440 350Z" />
+            <circle class="is-body" cx="475" cy="305" r="5" />
+            <circle class="is-pin" cx="475" cy="305" r="2" />
+            <path d="M400 330A76 76 0 0 0 424 362M398 337L400 330L406 334M417 361L424 362L422 355" />
+            <g class="is-body is-ghost" transform="translate(350 93.9) rotate(-21.7) scale(1.25)"><path d="M-14 0H-7M7 0H14M-32 -5H-14V5H-32ZM14 -5H32V5H14ZM-26 -5V5M-20 -5V5M20 -5V5M26 -5V5" /><path d="M-7 -8H7V8H-7Z" /></g>
+            <g class="is-body" data-satellite transform="translate(470 70) scale(1.6)"><path d="M-14 0H-7M7 0H14M-32 -5H-14V5H-32ZM14 -5H32V5H14ZM-26 -5V5M-20 -5V5M20 -5V5M26 -5V5" /><path d="M-7 -8H7V8H-7Z" /></g>
+            <text x="290" y="366" text-anchor="middle"><tspan class="is-number">01</tspan><tspan class="is-name"> Optics</tspan></text>
+            <text x="536" y="306"><tspan class="is-number">02</tspan><tspan class="is-name"> Pointing</tspan></text>
+            <text x="90" y="366" text-anchor="middle"><tspan class="is-number">03</tspan><tspan class="is-name"> Electronics</tspan></text>
+            <text x="470" y="34" text-anchor="middle"><tspan class="is-number">04</tspan><tspan class="is-name"> Algorithms</tspan></text>
+          </svg>
+        </div>
+
+        <!-- Why join now -->
+        <section class="v2-section page-band wrap">
+          <div class="v2-intro">
+            <h2>Help turn space into a network.</h2>
+            <p>
+              Today a satellite can wait up to 90 minutes to pass over a ground
+              station and send its data down. We want it to hand that data to
+              another satellite on a beam of light instead.
+            </p>
+          </div>
+          <div class="page-points">
+            <div>
+              <h3>It is hard to do</h3>
+              <p>
+                Four arcseconds is about a thousandth of a degree. A laser link
+                that is off by that much misses completely.
+              </p>
+            </div>
+            <div>
+              <h3>You see the whole system</h3>
+              <p>
+                A change to the optics changes the pointing, the electronics and
+                the software. We design them together, so you work across all of
+                them.
+              </p>
+            </div>
+            <div>
+              <h3>You would be early</h3>
+              <p>
+                ISL&#8209;H, our main terminal, is in development. The big design
+                questions are still open, and the people who come in now help
+                answer them.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- The work -->
+        <section class="v2-section wrap">
+          <div class="v2-intro">
+            <h2>Questions waiting for an answer.</h2>
+            <p>
+              These are the four areas where we most want to meet people. Each
+              card holds a problem you would work on.
+            </p>
+          </div>
+          <ol class="careers-questions">
+            <li>
+              <div class="m"><span class="accent">01</span> / Optical engineering</div>
+              <h3>How do you catch faint light from thousands of kilometres away, and keep sunlight out?</h3>
+              <p>Telescopes, lasers, detectors, and keeping them all aligned.</p>
+            </li>
+            <li>
+              <div class="m"><span class="accent">02</span> / Pointing &amp; control</div>
+              <h3>How do you hold a beam steady when the spacecraft under it is shaking?</h3>
+              <p>Gimbals, fast steering mirrors, sensors and control loops.</p>
+            </li>
+            <li>
+              <div class="m"><span class="accent">03</span> / Electronics &amp; embedded systems</div>
+              <h3>How do you write billions of bits a second onto light, and repair the ones that arrive wrong?</h3>
+              <p>Modems, FPGAs and error correction, on limited power.</p>
+            </li>
+            <li>
+              <div class="m"><span class="accent">04</span> / Algorithms &amp; estimation</div>
+              <h3>How do you tell where a beam is, and where it will move next, from noisy measurements?</h3>
+              <p>Kalman filters, physics, and the code that joins them.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Who we are looking for. One cell for each area. -->
+        <section class="v2-section page-band wrap">
+          <div class="v2-intro">
+            <h2>Who we are looking for.</h2>
+            <p>
+              These are the people we would like to hear from. They are not open
+              vacancies yet. In every role, we look for curiosity, precision and
+              trust in evidence.
+            </p>
+          </div>
+          <div class="careers-people">
+            <div>
+              <h3>Optics &amp; lasers</h3>
+              <ul>
+                <li>Optical engineer</li>
+                <li>Laser and amplifier engineer</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Pointing &amp; control</h3>
+              <ul>
+                <li>Pointing and control engineer</li>
+                <li>Pointing and tracking algorithms engineer</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Modem &amp; electronics</h3>
+              <ul>
+                <li>FPGA and modem engineer</li>
+                <li>High-speed RF engineer</li>
+                <li>Electronics and power hardware engineer</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Software</h3>
+              <ul>
+                <li>Embedded and flight software engineer</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Mechanical &amp; thermal</h3>
+              <ul>
+                <li>Opto-mechanical and thermal engineer</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Systems &amp; missions</h3>
+              <ul>
+                <li>Systems and qualification lead</li>
+                <li>Product assurance and QA engineer</li>
+                <li>Mission operations and ground engineer</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Lab &amp; assembly</h3>
+              <ul>
+                <li>Lab technician</li>
+                <li>Assembly and integration technician</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Business &amp; operations</h3>
+              <ul>
+                <li>Business associate</li>
+                <li>Business development lead</li>
+                <li>Supply chain and export compliance</li>
+                <li>Office, finance and import purchasing</li>
+                <li>HR and administration</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- How it works today. Add confirmed openings here. -->
+        <section class="v2-section careers-today wrap">
+          <div class="v2-intro">
+            <h2>How it works today.</h2>
+            <div>
+              <p>
+                One Arcsecond is at an early stage. We are not advertising fixed
+                jobs yet.
+              </p>
+              <p>
+                For now, we want to meet people who care about these problems and
+                talk about what we could do together. Confirmed openings will
+                appear on this page, with what the work involves and how to
+                apply.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="v2-contact wrap graph" id="introduce">
+          <div class="v2-contact-grid">
+            <div class="v2-contact-text">
+              <div class="m accent">Careers / Get in touch</div>
+              <h2>
+                <span class="careers-line">Tell us what you would</span>
+                <span class="careers-line">like to <span class="accent">build.</span></span>
+              </h2>
+              <p class="v2-contact-lead">
+                Pick one question from this page and tell us how you would start
+                on it. A rough idea is fine.
+              </p>
+              <p>
+                Then add a line about yourself and a link to something you have
+                made, such as a project, a paper or a photo of your lab bench.
+                Attach a CV if you have one ready.
+              </p>
+              <p>Students and career changers are welcome to write too.</p>
+            </div>
+            <!-- The address is contactAddress in assets/js/home-version2.js. -->
+            <form class="v2-mail" data-mail-to data-mail-subject="Careers introduction">
+              <div class="v2-mail-pair">
+                <label>
+                  <span>Your name</span>
+                  <input name="name" type="text" autocomplete="name" maxlength="80" required />
+                </label>
+                <label>
+                  <span>Area <span class="muted">(optional)</span></span>
+                  <select name="area">
+                    <option value="">Choose an area</option>
+                    <option>Optics &amp; lasers</option>
+                    <option>Pointing &amp; control</option>
+                    <option>Modem &amp; electronics</option>
+                    <option>Software</option>
+                    <option>Mechanical &amp; thermal</option>
+                    <option>Systems &amp; missions</option>
+                    <option>Lab &amp; assembly</option>
+                    <option>Business &amp; operations</option>
+                    <option>Something else</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                <span>Your idea, and a line about you</span>
+                <textarea name="message" rows="7" maxlength="1200" required></textarea>
+              </label>
+              <button class="v2-button" type="submit">
+                Open in your email app
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="careers-promise">Our founders read every message.</p>
+              <p class="v2-mail-note">
+                Your email app opens with this message written. Add any files
+                there, such as a CV, then press send.
+              </p>
+              <p class="v2-mail-note" data-mail-address hidden>
+                Or write to us at <a></a>
+              </p>
+              <p class="v2-mail-note" role="status" data-mail-status></p>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="./index.html">
+              <img
+                class="brand-mark"
+                src="./assets/images/one-arcsecond.svg"
+                alt=""
+                width="30"
+                height="30"
+              />
+              One Arcsecond
+            </a>
+            <div class="m muted footer-tagline">
+              Precision beyond the visible.
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="./terminals.html">Terminals</a>
+            <a href="./company.html">Our story</a>
+            <a href="./index.html#journal">Journal</a>
+            <a href="./careers.html">Careers</a>
+            <a href="./connect.html">Connect</a>
+          </nav>
+        </div>
+        <div class="footer-bottom m muted">
+          <span class="v2-credit">Created by <span class="accent">Tanul</span> for <span class="accent">One Arcsecond</span></span>
+          <span class="formula">1″ ≈ 4.848 × 10⁻⁶ rad</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

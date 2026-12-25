@@ -1,18 +1,25 @@
 // Jump links, progress line, folding science notes, the one-arcsecond object
-// viewer and the contact form for index.html.
+// viewer for index.html, and the contact form on every page that has one.
 (() => {
   "use strict";
   const main = document.getElementById("main"),
-    jump = document.getElementById("jump"),
-    buttons = [...jump.querySelectorAll("[data-jump]")],
-    progress = jump.querySelector(".jump-progress"),
+    topbar = document.querySelector(".topbar"),
+    progress = document.getElementById("jump-progress"),
     narrow = window.matchMedia("(max-width: 850px)"),
     calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let jump, buttons, sections;
+  function syncJumpOffset() {
+    main.style.setProperty("--jump-top", `${topbar.offsetHeight}px`);
+    update();
+  }
   function update() {
-    if (jump.hidden) return;
-    const line = window.innerHeight * 0.4;
+    if (!jump) return;
+    const line = Math.max(
+      window.innerHeight * 0.4,
+      topbar.offsetHeight + jump.offsetHeight + 11,
+    );
     let active;
-    main.querySelectorAll("[data-section]").forEach((section) => {
+    sections.forEach((section) => {
       if (section.getBoundingClientRect().top <= line) active = section.id;
     });
     buttons.forEach((button) => {
@@ -216,27 +223,34 @@
     { passive: true },
   );
 
+  // The address that every form writes to: Home, Careers and Connect. This one is
+  // temporary. With the company's own address, set showContactAddress to true and
+  // each form also shows it under its button.
+  const contactAddress = "tanulgupta123@outlook.com";
+  const showContactAddress = false;
+
   // The contact form has no server behind it. It hands the message to the
   // visitor's own email app, where they check it and press send.
   main.addEventListener("submit", (event) => {
     const form = event.target.closest("[data-mail-to]");
     if (!form) return;
     event.preventDefault();
-    const field = (name) => form.elements[name].value.trim(),
+    const field = (name) => form.elements[name]?.value.trim() ?? "",
+      area = field("area"),
       sender = [field("name"), field("organisation")].filter(Boolean),
-      subject = `Enquiry from ${sender.join(", ")}`,
-      body = [field("message"), "", ...sender].join("\n").replace(/\r?\n/g, "\r\n");
-    window.location.href = `mailto:${form.dataset.mailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      subject = `${form.dataset.mailSubject ?? "Enquiry"} from ${sender.join(", ")}${area && ` (${area})`}`,
+      body = [field("message"), "", ...sender, ...(area ? [area] : [])].join("\n").replace(/\r?\n/g, "\r\n");
+    window.location.href = `mailto:${contactAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     form.querySelector("[data-mail-status]").textContent =
       "If nothing opened, this device may not have an email app set up. Your message is still here, so you can copy it.";
   });
   function showAddress() {
     const form = main.querySelector("[data-mail-to]");
-    if (!form || !form.dataset.mailTo) return;
+    if (!form || !showContactAddress) return;
     const line = form.querySelector("[data-mail-address]"),
       link = line.querySelector("a");
-    link.href = `mailto:${form.dataset.mailTo}`;
-    link.textContent = form.dataset.mailTo;
+    link.href = `mailto:${contactAddress}`;
+    link.textContent = contactAddress;
     line.hidden = false;
   }
 
@@ -250,7 +264,10 @@
 
   // site.js replaces the page content on every navigation.
   function pageChanged() {
-    jump.hidden = !main.querySelector("[data-section]");
+    jump = main.querySelector("#jump");
+    buttons = jump?.querySelectorAll("[data-jump]");
+    sections = main.querySelectorAll("[data-section]");
+    progress.hidden = !jump;
     foldNotes();
     showAddress();
     showObject(0, false);
@@ -262,7 +279,7 @@
       section.querySelector("h2").focus({ preventScroll: true });
     }
   }
-  jump.addEventListener("click", (event) => {
+  main.addEventListener("click", (event) => {
     const button = event.target.closest("[data-jump]");
     if (!button) return;
     const section = document.getElementById(button.dataset.jump);
@@ -270,8 +287,10 @@
     section.querySelector("h2").focus({ preventScroll: true });
   });
   new MutationObserver(pageChanged).observe(main, { childList: true });
+  new ResizeObserver(syncJumpOffset).observe(topbar);
   narrow.addEventListener("change", foldNotes);
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
   pageChanged();
+  syncJumpOffset();
 })();

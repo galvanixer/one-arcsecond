@@ -5,10 +5,12 @@
 /DESIGN_PHILOSOPHY.md
 /HOME_PAGE_CONTENT.md
 /HOME_PAGE_STRUCTURE.md
+/TODO.md
 
 # Local illustration export scripts
 /scripts/export-hero-satellite.cjs
 /scripts/export-network-architecture.cjs
+/scripts/export-terminals-map.cjs
 
 # Illustrations outside the five-object science viewer
 /assets/images/one-arcsecond-objects/alphonso-mango-*.svg
@@ -26,3 +28,6 @@
 /assets/images/one-arcsecond-objects/sitar-*.svg
 /assets/images/one-arcsecond-objects/tabla-*.svg
 /assets/images/one-arcsecond-objects/taj-mahal-*.svg
+
+# Private photo originals, kept out of the published site
+/assets/photo-originals/

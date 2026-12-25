@@ -1,0 +1,649 @@
+/* Terminals page. Loaded only by terminals.html, after pages.css. */
+
+/* The top of the page: the title in open sky on the left, beside one symmetric scene */
+.terminals-hero {
+  position: relative;
+  overflow: clip;
+}
+
+.terminals-hero .page-head {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 33cqw);
+  gap: 24px;
+  padding-top: clamp(40px, 5cqw, 84px);
+  padding-bottom: 0;
+}
+
+.terminals-hero h1 {
+  font-size: clamp(56px, 6.4cqw, 108px);
+}
+
+.terminals-hero p {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.terminals-scene {
+  margin: 0;
+}
+
+.terminals-scene svg {
+  height: min(42.5vw, 100svh - 64px);
+  min-height: 467px;
+  margin: 0;
+  overflow: visible;
+}
+
+.terminals-scene .is-tall-scene {
+  display: none;
+}
+
+/* The site's square grid, centred on the scene. It fades out towards the text,
+   and Earth covers its lower edge. */
+.terminals-scene .is-square-grid {
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.terminals-scene .is-grid-stop {
+  stop-color: color-mix(in srgb, var(--line) 50%, var(--bg));
+}
+
+.terminals-scene .is-above {
+  display: none;
+}
+
+/* Earth has the colour of the next section, so the page continues from it. */
+.terminals-scene .is-earth {
+  fill: #ebeee6;
+  stroke: none;
+}
+
+:root[data-theme="dark"] .terminals-scene .is-earth {
+  fill: #20251f;
+}
+
+.terminals-scene .is-sky {
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+/* Labels as in the home page's hero figure. The products are black, the rest grey. */
+.terminals-scene :is(text.is-name, text.is-place) {
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.terminals-scene text.is-name {
+  fill: var(--ink);
+}
+
+/* The links take turns. At rest, only a faint line shows where each one is. */
+.terminals-scene .is-rest {
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.terminals-scene .is-quantum-path {
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.terminals-scene .is-burst {
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-dasharray: 2.4 1.4 2.4 1.4 2.4 1.4 2.4 200;
+  stroke-dashoffset: -43;
+}
+
+.terminals-scene .is-orbit {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  opacity: 0.6;
+}
+
+/* Without motion: every link lit, and the photons spread along their path */
+.terminals-scene .is-photon {
+  transform: translate(var(--cx), var(--cy));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminals-scene .is-turn {
+    opacity: 0;
+    animation: link-turn 16s linear infinite;
+  }
+
+  .terminals-scene .is-burst {
+    animation: link-burst 16s linear infinite;
+  }
+
+  .terminals-scene .is-photon {
+    opacity: 0;
+    animation: photon 16s linear infinite;
+    animation-delay: calc(9.6s + var(--n) * 1.35s - 16s);
+  }
+
+  /* Up from the aircraft, across to the other satellite, up to geostationary orbit.
+     Then single photons go down to the ground station. */
+  .terminals-scene .is-air.is-turn,
+  .terminals-scene .is-air .is-burst {
+    animation-delay: -15.4s;
+  }
+
+  .terminals-scene .is-space.is-turn,
+  .terminals-scene .is-space .is-burst {
+    animation-delay: -12.8s;
+  }
+
+  .terminals-scene .is-far.is-turn,
+  .terminals-scene .is-far .is-burst {
+    animation-delay: -10.2s;
+  }
+}
+
+@keyframes link-turn {
+  0%,
+  17.5%,
+  100% {
+    opacity: 0;
+  }
+
+  3%,
+  14.5% {
+    opacity: 1;
+  }
+}
+
+@keyframes link-burst {
+  0%,
+  3% {
+    stroke-dashoffset: 14;
+  }
+
+  14.5%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes photon {
+  0% {
+    opacity: 0;
+    transform: translate(var(--ax), var(--ay));
+  }
+
+  0.8%,
+  7.6% {
+    opacity: 1;
+  }
+
+  8.4%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--bx), var(--by));
+  }
+}
+
+/* Tablets and small laptops: the title above, the scene below it and centred */
+@media (max-width: 1099.98px) {
+  .terminals-hero .page-head {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: clamp(36px, 5cqw, 56px);
+  }
+
+  .terminals-scene svg {
+    width: 150%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 8px 0 0 -50.5%;
+  }
+
+  .terminals-scene .is-beside {
+    display: none;
+  }
+
+  .terminals-scene .is-above {
+    display: inline;
+  }
+
+  .terminals-scene :is(text.is-name, text.is-place) {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .terminals-scene .is-wide-scene {
+    display: none;
+  }
+
+  .terminals-scene .is-tall-scene {
+    display: block;
+    width: 100%;
+    margin: 20px 0 0;
+  }
+
+  .terminals-scene :is(text.is-name, text.is-place) {
+    font-size: 10px;
+  }
+}
+
+/* The three steps of every link, joined by a line */
+.link-steps {
+  --mark: 48px;
+  --space: clamp(28px, 4cqw, 64px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: link-step;
+}
+
+.link-steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  counter-increment: link-step;
+}
+
+.link-steps li::before {
+  content: counter(link-step);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--mark);
+  height: var(--mark);
+  margin-bottom: 22px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.link-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--mark) / 2);
+  left: calc(50% + var(--mark) / 2);
+  width: calc(100% + var(--space) - var(--mark));
+  border-top: 1.5px solid var(--accent);
+}
+
+.link-steps h3 {
+  margin: 0 0 10px;
+}
+
+.link-steps p {
+  max-width: 34ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+@container (max-width: 760px) {
+  .link-steps {
+    --mark: 40px;
+    --space: 32px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .link-steps li {
+    justify-items: start;
+    padding-left: 60px;
+    text-align: left;
+  }
+
+  .link-steps li::before {
+    position: absolute;
+    top: -6px;
+    left: 0;
+    font-size: 17px;
+  }
+
+  .link-steps li:not(:last-child)::after {
+    top: calc(var(--mark) - 6px);
+    bottom: calc(6px - var(--space));
+    left: calc(var(--mark) / 2);
+    width: 0;
+    border-top: 0;
+    border-left: 1.5px solid var(--accent);
+  }
+}
+
+#isl-h .v2-product {
+  margin-bottom: 0;
+}
+
+/* What every terminal shares. A line leads from it to every card. */
+.terminal-base {
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+}
+
+.terminal-base .m {
+  padding: 13px clamp(20px, 2cqw, 32px);
+  border-bottom: 1px solid var(--line);
+}
+
+.terminal-base ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terminal-base li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(18px, 1.9cqw, 30px) clamp(14px, 1.4cqw, 28px);
+  color: var(--ink);
+  font-size: clamp(16px, 1.25cqw, 19px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.terminal-base li + li {
+  border-left: 1px solid var(--line);
+}
+
+.terminal-base svg {
+  flex: none;
+  width: clamp(44px, 3.8cqw, 56px);
+  height: auto;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Two by two, with each drawing beside its words */
+.terminal-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--row-gap) var(--trunk-gap);
+  position: relative;
+  margin-top: var(--drop);
+  --row-gap: clamp(16px, 1.8cqw, 28px);
+  --trunk-gap: clamp(44px, 4.6cqw, 72px);
+  --drop: 30px;
+}
+
+/* The trunk: from the strip to the last row, then to the middle of that row */
+.terminal-cards::before,
+.terminal-cards::after {
+  position: absolute;
+  left: calc(50% - 0.75px);
+  grid-column: 1 / -1;
+  border-left: 1.5px solid var(--accent);
+  content: "";
+}
+
+.terminal-cards::before {
+  top: calc(-1 * var(--drop));
+  bottom: 0;
+  grid-row: 1 / 4;
+}
+
+.terminal-cards::after {
+  top: calc(-1 * var(--row-gap));
+  height: calc(50% + var(--row-gap));
+  grid-row: 4;
+}
+
+/* A branch from the trunk to each card, with a dot where it arrives */
+.terminal-card::before,
+.terminal-card::after {
+  position: absolute;
+  top: 50%;
+  content: "";
+}
+
+.terminal-card::before {
+  left: 100%;
+  width: calc(var(--trunk-gap) / 2 + 1px);
+  border-top: 1.5px solid var(--accent);
+  transform: translateY(-50%);
+}
+
+.terminal-card::after {
+  left: 100%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+.terminal-card.is-right::before {
+  right: 100%;
+  left: auto;
+}
+
+.terminal-card.is-right::after {
+  left: 0;
+}
+
+/* Each label sits just above its own card. */
+.terminal-family {
+  align-self: end;
+  height: 18px;
+  margin-bottom: calc(10px - var(--row-gap));
+  line-height: 18px;
+}
+
+.terminal-family.is-space {
+  grid-column: 1 / -1;
+}
+
+.terminal-family:not(.is-space) {
+  grid-row: 3;
+  margin-top: 12px;
+}
+
+.terminal-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.terminal-card .v2-discipline-drawing {
+  align-self: center;
+  margin: 0;
+}
+
+.terminal-card .v2-discipline-drawing g * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Side by side, a card shows its tall drawing; in one column, the wide one. */
+.terminal-card .is-wide-drawing {
+  display: none;
+}
+
+.terminal-card-text {
+  padding: clamp(20px, 2cqw, 32px);
+  border-left: 1px solid var(--line);
+}
+
+.terminal-card h3 {
+  margin: 0;
+  font-size: clamp(28px, 2.3cqw, 36px);
+}
+
+.terminal-short {
+  margin: 4px 0 12px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.terminal-note {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.terminal-card p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* No single word left alone on a last line */
+.terminal-card :is(p, dd) {
+  text-wrap: pretty;
+}
+
+.terminal-card dl {
+  margin: 16px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.terminal-card dl > div {
+  display: grid;
+  gap: 1px;
+  padding-block: 9px;
+}
+
+.terminal-card dl > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.terminal-card dl > div:last-child {
+  padding-bottom: 0;
+}
+
+.terminal-card dt {
+  color: var(--muted);
+}
+
+.terminal-card dd {
+  margin: 0;
+}
+
+@container (max-width: 1080px) {
+  /* One column: the trunk runs down the left side. */
+  .terminal-cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(7, auto);
+    padding-left: var(--rail);
+    --rail: 28px;
+  }
+
+  .terminal-family:not(.is-space) {
+    grid-row: auto;
+  }
+
+  .terminal-card .is-tall-drawing {
+    display: none;
+  }
+
+  .terminal-card .is-wide-drawing {
+    display: block;
+  }
+
+  .terminal-cards::before,
+  .terminal-cards::after {
+    left: calc(8px - var(--rail));
+  }
+
+  /* A little higher, to reach the strip's rounded corner */
+  .terminal-cards::before {
+    top: calc(-1 * var(--drop) - 2px);
+    grid-row: 1 / 7;
+  }
+
+  .terminal-cards::after {
+    grid-row: 7;
+  }
+
+  .terminal-card::before,
+  .terminal-card.is-right::before {
+    right: 100%;
+    left: auto;
+    width: calc(var(--rail) - 8px);
+  }
+
+  .terminal-card::after {
+    left: 0;
+  }
+}
+
+@container (max-width: 900px) {
+  .terminal-base ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .terminal-base li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .terminal-base li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@container (max-width: 600px) {
+  .terminal-base ul {
+    padding-block: 8px;
+    grid-template-columns: none;
+  }
+
+  .terminal-base li {
+    padding-block: 7px;
+  }
+
+  .terminal-base li:nth-child(n) {
+    border: 0;
+  }
+
+  .terminal-cards {
+    --rail: 20px;
+  }
+
+  .terminal-cards::before,
+  .terminal-cards::after {
+    left: calc(4px - var(--rail));
+  }
+
+  .terminal-cards::before {
+    top: calc(-1 * var(--drop) - 5px);
+  }
+
+  .terminal-card::before,
+  .terminal-card.is-right::before {
+    width: calc(var(--rail) - 4px);
+  }
+
+  .terminal-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .terminal-card-text {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}

@@ -1,0 +1,185 @@
+/* Shared by the pages that have their own file, such as careers.html and
+   company.html. Loaded after home-version2.css. */
+
+.page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 32px clamp(28px, 4cqw, 72px);
+  align-items: center;
+  padding-block: clamp(36px, 4cqw, 64px);
+}
+
+.page-head-text {
+  display: grid;
+  gap: 23px;
+}
+
+.page-head h1 {
+  font-size: clamp(42px, 6.2cqw, 92px);
+}
+
+.page-head p {
+  max-width: 46ch;
+}
+
+main .v2-intro h2 {
+  text-wrap: balance;
+}
+
+/* The line drawing beside the page title */
+.page-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.page-drawing .is-body {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+.page-drawing .is-light {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.page-drawing .is-pin {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.page-drawing .is-halo {
+  fill: var(--accent);
+  stroke: none;
+  opacity: 0.14;
+}
+
+.page-drawing .is-dashed {
+  stroke-dasharray: 4 5;
+}
+
+.page-drawing .is-grid {
+  stroke: var(--line);
+  stroke-width: 0.8;
+}
+
+.page-drawing rect.is-field {
+  stroke: none;
+}
+
+.page-drawing text {
+  fill: var(--muted);
+  stroke: none;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.page-drawing .is-number {
+  fill: var(--accent);
+}
+
+/* Every other section sits on a slightly deeper background, as at home. */
+.page-band {
+  --muted: #5f645f;
+  --line: #cdd1c8;
+  background: #ebeee6;
+}
+
+:root[data-theme="dark"] .page-band {
+  --muted: #a9afa8;
+  --line: #3d433e;
+  background: #20251f;
+}
+
+.page-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.page-points > div {
+  padding: 24px clamp(18px, 2.4cqw, 40px) 0;
+}
+
+.page-points > div:first-child {
+  padding-left: 0;
+}
+
+.page-points > div:last-child {
+  padding-right: 0;
+}
+
+.page-points > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.page-points h3 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 1.9cqw, 28px);
+}
+
+.page-points p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* The heading and button that close a page */
+.page-next {
+  display: grid;
+  justify-items: start;
+  gap: clamp(28px, 3cqw, 44px);
+}
+
+.v2-contact .page-next h2 {
+  margin: 0;
+}
+
+/* The one next step at the end of a page, so larger than other buttons */
+.page-next .v2-button {
+  gap: 18px;
+  min-height: 64px;
+  margin: 0;
+  padding-inline: 34px;
+  font-size: 20px;
+}
+
+@container (max-width: 850px) {
+  .page-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-points > div,
+  .page-points > div:first-child {
+    padding: 20px 0;
+  }
+
+  .page-points > div:last-child {
+    padding-bottom: 0;
+  }
+
+  .page-points > div + div {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+/* At phone size the drawing keeps only its numbers. */
+@container (max-width: 500px) {
+  .page-drawing .is-name {
+    display: none;
+  }
+
+  .page-drawing text {
+    font-size: 24px;
+  }
+}

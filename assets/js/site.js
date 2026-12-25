@@ -15,6 +15,16 @@
       ".nav a, .mobile-nav a, .desktop-connect",
     );
   const imageBase = new URL("../images/", document.currentScript.src);
+  // Pages with an HTML file of their own. The rest are built in index.html.
+  const siteBase = new URL("../../", document.currentScript.src),
+    separatePages = {
+      terminals: "terminals.html",
+      technology: "terminals.html", // the earlier page's address
+      careers: "careers.html",
+      company: "company.html",
+      contact: "connect.html",
+    },
+    separatePage = document.body.dataset.separatePage;
   const heroSatellitePath = (appearance) =>
     new URL(`hero-satellite-${appearance === "dark" ? "dark" : "light"}.svg`, imageBase).href;
   const networkPath = (appearance, layout = "") =>
@@ -124,8 +134,8 @@
         <span>↗</span>
       </button>
     `,
-    pagehead = (n, title, desc) => /* HTML */ `
-      <div class="pagehead wrap">
+    pagehead = (n, title, desc, className = "pagehead") => /* HTML */ `
+      <div class="${className} wrap">
         <div class="m accent">${n}</div>
         <h1>${title}</h1>
         <p>${desc}</p>
@@ -521,7 +531,7 @@
             An optical communication terminal being developed to enable direct,
             high-speed data exchange between spacecraft.
           </p>
-          ${link("Explore the technology", "technology")}
+          ${link("See our terminals", "terminals")}
           <div class="status m">
             Development programme
             <br />
@@ -707,7 +717,7 @@
             We are building the optical terminals that let spacecraft exchange
             data directly, through beams of light.
           </p>
-          ${link("Explore our technology", "technology")}
+          ${link("Explore our terminals", "terminals")}
         </div>
         ${figure(
           "sat",
@@ -738,7 +748,7 @@
             To keep the link open, the terminal has to stay pointed at another
             spacecraft as their positions change.
           </p>
-          ${link("See the technology", "technology")}
+          ${link("See our terminals", "terminals")}
         </div>
       </section>
       <section class="story-precision wrap">
@@ -749,7 +759,7 @@
               One arcsecond is 1/3,600 of a degree. Across the distances between
               spacecraft, even that is enough to matter.
             </p>
-            ${link("Explore the science", "science")}
+            ${link("Explore the science", scienceDraftRoute)}
           </div>
           <div class="story-trial">
             <div class="story-miss" data-offset>4.85 m</div>
@@ -852,7 +862,7 @@
             We develop optical communication technologies for a future where
             spacecraft exchange information through beams of light.
           </p>
-          ${link("Explore our technology", "technology")}
+          ${link("Explore our terminals", "terminals")}
         </div>
         ${figure(
           "sat",
@@ -887,7 +897,7 @@
               offers a way to connect these systems across vast distances, using
               light itself to carry data.
             </p>
-            ${link("Discover the science", "science")}
+            ${link("Discover the science", scienceDraftRoute)}
           </div>
         </div>
       </section>
@@ -918,7 +928,7 @@
               Across the vast distances of space, even a tiny angular deviation
               becomes significant. Explore the scale of precision.
             </p>
-            ${link("More scientific explorations", "science")}
+            ${link("More scientific explorations", scienceDraftRoute)}
           </div>
           ${arcExperiment()}
         </div>
@@ -965,10 +975,11 @@
       ${closing()}
     `;
   }
-  function technology() {
+  // The earlier Technology page, kept as a scratch draft.
+  function technologyDraftArticle() {
     return (
       pagehead(
-        "01 / Technology",
+        "Journal / Scratch draft",
         'Precision at every <span class="accent">scale.</span>',
         "Optical communication, precision control and digital systems for interconnected spacecraft.",
       ) +
@@ -997,41 +1008,39 @@
             </div>
           </div>
         </section>
-        ${closing()}
+        <section class="section wrap">
+          ${link("Back to the Journal", "journal")}
+        </section>
       `
     );
   }
-  function science() {
-    // A page can supply an explainer to open with (index_version2.html). The
-    // first experiment then follows on from it instead of introducing the idea.
-    const lead = $("science-lead-template");
+  const scienceHeading = 'A little more <span class="accent">curiosity.</span>';
+  const scienceIntro =
+    "Discover the physics behind light, optical communication and the extraordinary distances of space.";
+  const scienceDraft = { id: "science-scratch", title: "A little more curiosity." };
+  const scienceDraftRoute = "article-" + scienceDraft.id;
+  const technologyDraft = { id: "technology-scratch", title: "Precision at every scale." };
+  // Scratch drafts show only on a local copy of the site.
+  const isLocal = ["", "localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const showScienceDraft = isLocal && Boolean($("science-lead-template"));
+  const scratchDrafts = isLocal
+    ? [...(showScienceDraft ? [scienceDraft] : []), technologyDraft]
+    : [];
+  const journalArticleRoutes = [...articles, ...scratchDrafts];
+
+  function scienceContent() {
     return (
-      pagehead(
-        "02 / Science",
-        'A little more <span class="accent">curiosity.</span>',
-        "Discover the physics behind light, optical communication and the extraordinary distances of space.",
-      ) +
-      (lead ? lead.innerHTML : "") +
+      $("science-lead-template").innerHTML +
       /* HTML */ `
         <section class="section wrap">
           ${m("Interactive explorations", "Learn by experimenting")}
           <div class="explore-grid">
             <div class="lead">
-              ${lead
-                ? /* HTML */ `
-                    <h3>01. How far off at other distances?</h3>
-                    <p>
-                      Move the slider to see where a beam lands when it is one
-                      arcsecond off.
-                    </p>
-                  `
-                : /* HTML */ `
-                    <h3>01. How small is one arcsecond?</h3>
-                    <p>
-                      Explore the relationship between angular accuracy and
-                      transverse displacement.
-                    </p>
-                  `}
+              <h3>01. How far off at other distances?</h3>
+              <p>
+                Move the slider to see where a beam lands when it is one
+                arcsecond off.
+              </p>
               ${arcExperiment()}
             </div>
             <div class="lead">
@@ -1058,16 +1067,65 @@
             </div>
           </div>
         </section>
-        <section class="section wrap">
-          <div class="copy">
-            <h2>Keep exploring.</h2>
-            ${link("Read our scientific essays", "journal")}
-          </div>
-        </section>
       `
     );
   }
+  function scienceDraftArticle() {
+    return /* HTML */ `
+      <article>
+        ${pagehead("Journal / Scratch draft", scienceHeading, scienceIntro)}
+        ${scienceContent()}
+        <section class="section wrap">
+          ${link("Back to the Journal", "journal")}
+        </section>
+      </article>
+    `;
+  }
   let category = "All";
+  function journalEntries(entries) {
+    const artwork = $("home-template")?.content;
+    if (!artwork) {
+      const [featured, ...more] = entries;
+      return /* HTML */ `
+        <div class="featurearticle">
+          ${diagram(featured.type)}
+          <div class="copy">
+            <div class="m accent">Featured / ${featured.cat}</div>
+            <h2>${featured.title}</h2>
+            <p>${featured.summary}</p>
+            ${link("Read article", "article-" + featured.id)}
+          </div>
+        </div>
+        <div class="articlegrid">${more.map(articleTile).join("")}</div>
+      `;
+    }
+
+    return /* HTML */ `
+      <svg class="v2-defs" width="0" height="0" aria-hidden="true">
+        <defs>${artwork.getElementById("journal-grid").outerHTML}</defs>
+      </svg>
+      <div class="v2-articles journal-cards">
+        ${entries.map((entry) => {
+          const card = artwork.querySelector(`[data-journal-art="${entry.id}"]`)
+            .closest("article").cloneNode(true);
+          const teaserHeading = card.querySelector("h3");
+          const articleLink = teaserHeading.querySelector("a");
+          const heading = document.createElement("h2");
+          articleLink.textContent = entry.title;
+          articleLink.dataset.page = `article-${entry.id}`;
+          articleLink.setAttribute("href", `#${articleLink.dataset.page}`);
+          delete articleLink.dataset.goto;
+          heading.append(articleLink);
+          teaserHeading.replaceWith(heading);
+          card.querySelector(".v2-article-text .m").textContent = entry.cat;
+          const format = card.querySelector("[data-card-format]");
+          if (format) format.textContent = "1\u00a0min\u00a0read";
+          return card.outerHTML;
+        }).join("")}
+      </div>
+    `;
+  }
+
   function journal() {
     const filtered = articles.filter(
       (a) => category === "All" || a.cat === category,
@@ -1076,11 +1134,12 @@
       pagehead(
         "03 / The Journal",
         'Notes on the <span class="accent">universe.</span>',
-        "Exploring the science, engineering and ideas behind a more connected space.",
+        "Essays on optical communication in space and notes from our research and engineering work.",
+        "pagehead journal-pagehead",
       ) +
       /* HTML */ `
-        <section class="wrap section section-flush">
-          <div class="filters">
+        <section class="wrap section section-flush journal-index">
+          <div class="filters" role="group" aria-label="Journal categories">
             ${["All", "Science", "Engineering", "Exploration", "Lab notes"]
               .map(
                 (c) => /* HTML */ `
@@ -1095,41 +1154,38 @@
               )
               .join("")}
           </div>
-          ${filtered.length
-            ? /* HTML */ `
-                <div class="featurearticle">
-                  ${diagram(filtered[0].type)}
-                  <div class="copy">
-                    <div class="m accent">Featured / ${filtered[0].cat}</div>
-                    <h2>${filtered[0].title}</h2>
-                    <p>${filtered[0].summary}</p>
-                    ${link("Read article", "article-" + filtered[0].id)}
+          <div class="journal-results">
+            ${scratchDrafts.length && category === "All"
+              ? /* HTML */ `
+                  <aside class="journal-draft" aria-label="Scratch drafts">
+                    <span class="m muted">Scratch drafts</span>
+                    ${scratchDrafts.map((draft) => link(draft.title, "article-" + draft.id)).join("")}
+                  </aside>
+                `
+              : ""}
+            ${filtered.length
+              ? journalEntries(filtered)
+              : /* HTML */ `
+                  <div class="journal-empty">
+                    <h3>From the laboratory.</h3>
+                    <p>
+                      Future notes on experiments and validated engineering
+                      milestones. No lab notes have been added to this concept
+                      yet.
+                    </p>
                   </div>
-                </div>
-                <div class="articlegrid">
-                  ${filtered.slice(1).map(articleTile).join("")}
-                </div>
-              `
-            : /* HTML */ `
-                <div class="journal-empty">
-                  <h3>From the laboratory.</h3>
-                  <p>
-                    Future notes on experiments and validated engineering
-                    milestones. No lab notes have been added to this concept
-                    yet.
-                  </p>
-                </div>
-              `}
-          <p class="m muted journal-note">
-            Editorial concept / Sample articles
-          </p>
+                `}
+            <p class="m muted journal-note">
+              Editorial concept / Sample articles
+            </p>
+          </div>
         </section>
       `
     );
   }
-  function article(id) {
-    const a = articles.find((x) => x.id === id);
-    if (!a) return journal();
+  function article(a) {
+    if (a === scienceDraft) return scienceDraftArticle();
+    if (a === technologyDraft) return technologyDraftArticle();
     return /* HTML */ `
       <article class="longread wrap">
         ${link("Back to the Journal", "journal")}
@@ -1138,7 +1194,7 @@
         <p>${a.summary}</p>
         ${diagram(a.type)}
         <div class="m muted">Illustration / Conceptual schematic</div>
-        ${a.paragraphs.map((p) => `<p>${p}</p>`).join("")}${id === "angle"
+        ${a.paragraphs.map((p) => `<p>${p}</p>`).join("")}${a.id === "angle"
           ? /* HTML */ `
               <div class="equation">Δx ≈ Lθ</div>
               ${arcExperiment()}
@@ -1152,220 +1208,29 @@
       </article>
     `;
   }
-  function timeline(items, label) {
-    return /* HTML */ `
-      <div class="timeline">
-        ${items
-          .map(
-            (a, i) => /* HTML */ `
-              <div class="timeline-row">
-                <span class="m accent">0${i + 1}</span>
-                <div>
-                  <h3>${a[0]}</h3>
-                  <p>${a[1]}</p>
-                </div>
-                <span class="m muted">${label}</span>
-              </div>
-            `,
-          )
-          .join("")}
-      </div>
-    `;
-  }
-  function company() {
-    return (
-      pagehead(
-        "04 / Company",
-        'Science is where it <span class="accent">begins.</span>',
-        "One Arcsecond is being built around the intersection of scientific curiosity and precision engineering.",
-      ) +
-      /* HTML */ `
-        <section class="section wrap">
-          ${m("Our approach", "From questions to engineering")}
-          <div class="two">
-            <div class="copy">
-              <h2>
-                Understand deeply.
-                <br />
-                Build precisely.
-              </h2>
-              <p>
-                Our ambition is to develop optical technologies that make space
-                more connected. We believe that careful scientific reasoning,
-                systematic experimentation and disciplined engineering belong
-                together.
-              </p>
-            </div>
-            ${diagram("angle")}
-          </div>
-        </section>
-        <section class="section wrap">
-          ${m("People", "Our founding team")}
-          <div class="copy">
-            <h2>Built by scientists and engineers.</h2>
-            <p>
-              Our founding story brings together experience in scientific
-              research and space engineering.
-            </p>
-            <div class="notice">
-              Founder biographies, portraits and verified professional
-              achievements will be added before launch.
-            </div>
-          </div>
-        </section>
-        <section class="section wrap">
-          ${m("Development", "From concept to orbit")}
-          <h2>A journey of engineering.</h2>
-          ${timeline(
-            [
-              [
-                "Concept & architecture",
-                "System definition and engineering studies",
-              ],
-              [
-                "Laboratory demonstration",
-                "Controlled optical communication experiments",
-              ],
-              ["Ground demonstration", "Long-distance optical communication"],
-              [
-                "Space qualification",
-                "Environmental testing and system validation",
-              ],
-              ["In-orbit demonstration", "Optical communication in space"],
-            ],
-            "Planned stage",
-          )}
-          <p class="timeline-note">
-            Illustrative development sequence, not a record of achieved
-            milestones or committed dates.
-          </p>
-        </section>
-        <section class="section wrap">
-          <div class="two">
-            <div class="copy">
-              <h2>Help us build what comes next.</h2>
-              ${link("Explore careers", "careers")}
-            </div>
-            <div class="copy">
-              <h3>Research & collaboration</h3>
-              <p>
-                We welcome conversations with research institutions and industry
-                partners.
-              </p>
-              ${link("Connect with us", "contact")}
-            </div>
-          </div>
-        </section>
-      `
-    );
-  }
-  function careers() {
-    return (
-      pagehead(
-        "05 / Careers",
-        'Problems worth <span class="accent">solving.</span>',
-        "Work at the intersection of optics, physics, electronics, computation and space engineering.",
-      ) +
-      /* HTML */ `
-        <section class="section wrap">
-          ${m("Engineering at One Arcsecond", "Future opportunities")}
-          <div class="two">
-            <div class="copy">
-              <h2>Build things that have to work in space.</h2>
-              <p>
-                We envisage a team that values intellectual curiosity,
-                precision, experimental evidence and responsibility for
-                engineering outcomes.
-              </p>
-            </div>
-            ${diagram("tracking")}
-          </div>
-          ${timeline(
-            [
-              [
-                "Optical engineering",
-                "Optical design and experimental systems",
-              ],
-              [
-                "Pointing & control",
-                "Precision mechanisms and control systems",
-              ],
-              [
-                "Electronics & embedded systems",
-                "Hardware and real-time computation",
-              ],
-              ["Scientific computing", "Numerical modelling and simulation"],
-            ],
-            "Discipline",
-          )}
-          <div class="notice careers-notice">
-            These are areas of interest, not current job advertisements.
-            Confirmed openings and an application process will appear when
-            recruitment begins.
-          </div>
-        </section>
-      `
-    );
-  }
-  function contact() {
-    return (
-      pagehead(
-        "06 / Connect",
-        'Good things begin with a <span class="accent">conversation.</span>',
-        "For technical discussions, scientific collaboration, industry partnerships and general enquiries.",
-      ) +
-      /* HTML */ `
-        <section class="section wrap">
-          <div class="two">
-            <div class="copy">
-              <h3>Industry partnerships</h3>
-              <p>
-                Optical communication systems and future mission requirements.
-              </p>
-              <h3>Research collaborations</h3>
-              <p>
-                Scientific research, experimentation and engineering
-                development.
-              </p>
-              <h3>General enquiries</h3>
-              <p>Company information and other conversations.</p>
-              <div class="notice">
-                Official contact information and enquiry submission will be
-                connected before launch.
-              </div>
-            </div>
-            ${diagram("network")}
-          </div>
-        </section>
-      `
-    );
-  }
   const pages = {
     home,
-    technology,
-    science,
     journal,
-    company,
-    careers,
-    contact,
   };
   let current = "home";
   function render(page, scroll = true) {
-    if (
-      !Object.hasOwn(pages, page) &&
-      !articles.some((a) => "article-" + a.id === page)
-    )
-      page = "home";
+    if (Object.hasOwn(separatePages, page)) {
+      // Old addresses such as index.html#careers.
+      location.replace(new URL(separatePages[page], siteBase));
+      return;
+    }
+    if (page === "science" || (page === scienceDraftRoute && !showScienceDraft)) {
+      page = showScienceDraft ? scienceDraftRoute : "article-angle";
+      history.replaceState(history.state, "", "#" + page);
+    }
+    const entry = journalArticleRoutes.find((a) => "article-" + a.id === page);
+    if (!Object.hasOwn(pages, page) && !entry) page = "home";
     current = page;
-    main.innerHTML = page.startsWith("article-")
-      ? article(page.slice(8))
-      : pages[page]();
+    main.innerHTML = entry ? article(entry) : pages[page]();
     document.title =
-      (page === "home"
+      (entry?.title ?? (page === "home"
         ? "Connecting space through light"
-        : page.startsWith("article-")
-          ? articles.find((a) => "article-" + a.id === page).title
-          : page[0].toUpperCase() + page.slice(1)) + " | One Arcsecond";
+        : page[0].toUpperCase() + page.slice(1))) + " | One Arcsecond";
     navigationLinks.forEach((link) => {
       if (link.dataset.page === page) {
         link.setAttribute("aria-current", "page");
@@ -1373,13 +1238,6 @@
         page.startsWith("article-") &&
         link.dataset.page === "journal"
       ) {
-        link.setAttribute("aria-current", "location");
-      } else if (
-        page === "careers" &&
-        link.dataset.page === "company" &&
-        link.closest(".nav")
-      ) {
-        // The desktop header has no Careers link, so mark its parent section.
         link.setAttribute("aria-current", "location");
       } else {
         link.removeAttribute("aria-current");
@@ -1394,6 +1252,11 @@
     }
   }
   function route(page) {
+    if (Object.hasOwn(separatePages, page) || separatePage) {
+      const file = separatePages[page] ?? `index.html#${page}`;
+      location.assign(new URL(file, siteBase));
+      return;
+    }
     if (page === "journal") category = "All";
     if (location.hash.slice(1) === page) {
       render(page);
@@ -1401,9 +1264,11 @@
       location.hash = page;
     }
   }
-  window.addEventListener("hashchange", () =>
-    render(location.hash.slice(1) || "home"),
-  );
+  if (!separatePage) {
+    window.addEventListener("hashchange", () =>
+      render(location.hash.slice(1) || "home"),
+    );
+  }
   root.addEventListener("click", (e) => {
     const b = e.target.closest(
       "a[data-page], button[data-page], button[data-filter]",
@@ -1447,19 +1312,14 @@
   });
   const searchItems = [
     [
-      "Technology",
-      "technology",
-      "optics terminal ISL laser pointing communications",
-    ],
-    [
-      "Science & interactive explorations",
-      "science",
-      "physics light angle time experiments",
+      "Optical terminals",
+      "terminals",
+      "technology products optics ISL-H ISL-S ISL-LR OPT-GA OPT-QKD laser pointing communications quantum ground station",
     ],
     ["Journal", "journal", "articles blog"],
-    ["Company", "company", "founders team development milestones"],
+    ["Our story", "company", "company founders team tanul gupta abhinav kshitij about mission milestones"],
     ["Careers", "careers", "jobs engineer research hiring"],
-    ["Contact & collaboration", "contact", "partnership enquiry"],
+    ["Connect", "contact", "contact email write partnership collaboration research enquiry"],
     ...articles.map((a) => [
       a.title,
       "article-" + a.id,
@@ -1506,5 +1366,5 @@
     p.leader([-0.9, -0.7, -0.54], 18, 263, "MOUNTING INTERFACE");
     terminal.innerHTML = p.markup();
   }
-  render(location.hash.slice(1) || "home", false);
+  if (!separatePage) render(location.hash.slice(1) || "home", false);
 })();

@@ -1,17 +1,5 @@
 /* Home page, version 2. Loaded only by index_version2.html, after site-review.css. */
 
-/* Empty boxes that hold the place of images still to be made */
-.v2-image {
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
-}
-
 /* Drawings come in a light and a dark version; show the one for the theme. */
 :root:not([data-theme="dark"]) .only-dark,
 :root[data-theme="dark"] .only-light {
@@ -23,11 +11,6 @@
   margin: 0 auto;
 }
 
-.v2-image-line {
-  margin-top: clamp(28px, 3.5cqw, 56px);
-  aspect-ratio: 6.6;
-}
-
 /* Sections */
 .v2-hero {
   position: relative;
@@ -36,6 +19,11 @@
 
 .v2-hero > * {
   position: relative;
+}
+
+/* The headline always keeps its three lines. */
+.v2-hero h1 {
+  white-space: nowrap;
 }
 
 /* The grid belongs to the whole hero, so it can reach past the drawing. It
@@ -80,6 +68,20 @@
 
 .v2-button:hover {
   background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+
+/* The black of the header's Connect button, for links beside a main action */
+.v2-button.is-ink {
+  background: var(--ink);
+}
+
+.v2-button.is-ink:hover {
+  background: color-mix(in srgb, var(--ink) 84%, var(--bg));
+  color: var(--bg);
+}
+
+.v2-button.is-ink:hover span {
+  transform: translate(2px, -2px);
 }
 
 .v2-button:focus-visible {
@@ -128,7 +130,7 @@
   scroll-margin-top: 10px;
 }
 
-/* On the Science page: its top line tucks under the header when linked to. */
+/* The object viewer tucks under the header when linked to. */
 #one-arcsecond {
   scroll-margin-top: -18px;
 }
@@ -700,7 +702,6 @@
   width: 100%;
   margin: 0 0 6px;
   border-collapse: collapse;
-  border-bottom: 1px solid var(--ink);
 }
 
 .v2-specs caption {
@@ -735,6 +736,14 @@
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
+}
+
+.v2-specs tfoot td {
+  padding-bottom: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+  white-space: normal;
 }
 
 /* The other terminals, as cards like the Journal's */
@@ -833,6 +842,69 @@
   fill: var(--accent);
 }
 
+/* The four product drawings: shaded sides, solar cells, Earth and the key */
+.v2-discipline-drawing :is(.is-side, .is-dark, .is-panel) {
+  fill: color-mix(in srgb, var(--ink) 14%, var(--bg));
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.v2-discipline-drawing :is(.is-dark, .is-panel) {
+  fill: #23262d;
+}
+
+.v2-discipline-drawing .is-cell {
+  stroke: #a9aebd;
+  stroke-width: 0.7;
+}
+
+.v2-discipline-drawing .is-line {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.v2-discipline-drawing .is-lens {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.v2-discipline-drawing .is-land {
+  fill: color-mix(in srgb, var(--ink) 22%, var(--bg));
+  stroke: none;
+}
+
+.v2-discipline-drawing .is-grid {
+  stroke-width: 0.5;
+}
+
+.v2-discipline-drawing .is-shade {
+  fill: var(--ink);
+  stroke: none;
+  opacity: 0.1;
+}
+
+.v2-discipline-drawing .is-windows {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-dasharray: 1.8 3.2;
+}
+
+.v2-discipline-drawing text.is-label {
+  font-size: 11px;
+}
+
+.v2-discipline-drawing text.is-bit {
+  fill: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.v2-discipline-drawing .is-horizon {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
 .v2-disciplines h3 {
   margin: 0 0 10px;
   font-size: clamp(22px, 1.9cqw, 28px);
@@ -889,10 +961,14 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  background: #ebeee6; /* the green of the tinted sections */
 }
 
-.v2-journal .v2-article {
+:root[data-theme="dark"] .v2-article {
+  background: #20251f;
+}
+
+:root :is(.v2-journal, .journal-cards) .v2-article {
   background: var(--bg);
 }
 
@@ -901,8 +977,8 @@
 }
 
 /* The drawing fills its card from edge to edge, in the page's own colour.
-   The words below it sit on a light violet tint, or the
-   site's off-white in the Journal section. */
+   The words below it sit on the pale green of the
+   tinted sections, or the site's off-white in the Journal section. */
 .v2-article .v2-discipline-drawing {
   width: calc(100% + 2 * var(--article-side));
   margin: calc(-1 * var(--article-top)) calc(-1 * var(--article-side)) clamp(20px, 1.8cqw, 28px);
@@ -912,7 +988,7 @@
 
 /* Journal drawings reverse the page: a night sky in light mode, and a light
    panel in dark mode, so they stand out in both. */
-.v2-journal .v2-article .v2-discipline-drawing {
+:is(.v2-journal, .journal-cards) .v2-article .v2-discipline-drawing {
   --bg: #12141d;
   --ink: #f4f3ee;
   --muted: #a7abba;
@@ -920,14 +996,14 @@
   background: var(--bg);
 }
 
-:root[data-theme="dark"] .v2-journal .v2-article .v2-discipline-drawing {
+:root[data-theme="dark"] :is(.v2-journal, .journal-cards) .v2-article .v2-discipline-drawing {
   --bg: #dfe1d9;
   --ink: #1b1e1a;
   --muted: #4d534c;
   --accent: #5a3fd6;
 }
 
-.v2-journal .v2-discipline-drawing .is-halo {
+:is(.v2-journal, .journal-cards) .v2-discipline-drawing .is-halo {
   opacity: 0.22;
 }
 
@@ -950,7 +1026,7 @@
   flex-direction: column;
 }
 
-.v2-article h3 {
+.v2-article :is(h2, h3) {
   margin: 12px 0 clamp(20px, 2cqw, 32px);
   font-size: clamp(21px, 1.7cqw, 26px);
   line-height: 1.2;
@@ -958,17 +1034,17 @@
   transition: color 0.15s;
 }
 
-.v2-article:hover h3 {
+.v2-article:hover :is(h2, h3) {
   color: var(--accent);
 }
 
-.v2-article h3 a::after {
+.v2-article :is(h2, h3) a::after {
   position: absolute;
   inset: 0;
   content: "";
 }
 
-.v2-article h3 a:focus-visible {
+.v2-article :is(h2, h3) a:focus-visible {
   outline: none;
 }
 
@@ -978,6 +1054,27 @@
 }
 
 /* These cards describe a product and don't open a page. */
+/* The number of each planned terminal, in the corner of its card */
+.card-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--ink);
+  border-radius: 50%;
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.v2-range .v2-article {
+  position: relative;
+}
+
 .v2-range .v2-article h3 {
   margin-bottom: 10px;
   color: inherit;
@@ -1033,24 +1130,20 @@
 
 .v2-contact h2 {
   margin: 14px 0 24px;
-  font-size: clamp(33px, 4.2cqw, 64px);
+  font-size: clamp(33px, 5.6cqw, 88px);
   text-wrap: balance;
 }
 
 .v2-contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 40px clamp(36px, 6cqw, 96px);
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 40px clamp(36px, 5cqw, 80px);
   align-items: start;
-  margin-bottom: clamp(48px, 6cqw, 88px);
 }
 
 .v2-contact .story-actions {
+  gap: 12px;
   margin-top: 28px;
-}
-
-.v2-contact .story-actions .link {
-  align-items: center;
 }
 
 /* The words for an email, which the visitor's own email app sends */
@@ -1066,7 +1159,6 @@
 
 .v2-mail-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
@@ -1075,14 +1167,13 @@
   font-size: 15px;
 }
 
-.v2-mail input,
-.v2-mail textarea {
+.v2-mail :is(input, select, textarea) {
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
   border: 1px solid color-mix(in srgb, var(--muted) 85%, var(--bg));
   border-radius: 4px;
-  background: transparent;
+  background: var(--bg);
   color: var(--ink);
   font: inherit;
   font-size: 16px;
@@ -1094,7 +1185,7 @@
   resize: vertical;
 }
 
-.v2-mail :is(input, textarea):focus-visible {
+.v2-mail :is(input, select, textarea):focus-visible {
   border-color: var(--accent);
   outline: 2px solid var(--accent);
   outline-offset: 0;
@@ -1126,37 +1217,53 @@
 }
 
 .v2-contact-text p {
-  max-width: none;
+  max-width: 62ch;
   margin: 0 0 1em;
   color: var(--ink);
   font-size: inherit;
 }
 
-.v2-contact .v2-caption {
-  max-width: none;
-  margin: 14px 0 0;
-  text-align: center;
+.v2-contact-text .v2-contact-lead {
+  color: var(--muted);
+  font-size: clamp(18px, 1.6cqw, 22px);
 }
 
-/* Jump links under the header; phones get a progress line instead */
+/* Desktop section navigation and the mobile header progress line */
+#main {
+  --jump-height: 44px;
+}
+
 .jump {
-  position: relative;
+  position: sticky;
+  z-index: 2;
+  top: var(--jump-top, 64px);
+  height: var(--jump-height);
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg));
 }
 
-.jump[hidden] {
-  display: none;
+:root[data-theme="light"] .jump {
+  --jump-muted: color-mix(in srgb, var(--muted) 90%, var(--ink));
+  --jump-indicator: var(--ink);
+  background: var(--surface);
 }
 
 .jump-links {
   display: flex;
-  gap: 28px;
+  align-items: stretch;
+  gap: clamp(18px, 2.2cqw, 32px);
+  height: 100%;
+}
+
+.jump-links > .dot {
+  align-self: center;
+  flex: none;
 }
 
 .jump-links button {
-  min-height: 40px;
   border-bottom: 2px solid transparent;
-  color: var(--muted);
+  color: var(--jump-muted, var(--muted));
   font-size: 14px;
 }
 
@@ -1166,7 +1273,11 @@
 }
 
 .jump-links button[aria-current] {
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--jump-indicator, var(--accent));
+}
+
+.jump-links button:focus-visible {
+  outline-color: var(--jump-indicator, var(--accent));
 }
 
 .jump-progress {
@@ -1175,6 +1286,13 @@
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
+}
+
+@container (width > 850px) {
+  /* The shared page styles already reserve 80px of scroll padding. */
+  .jump ~ [data-section] {
+    scroll-margin-top: calc(var(--jump-top, 64px) + var(--jump-height) + 10px - 80px);
+  }
 }
 
 /* Takes off the space each font leaves above its capitals. */
@@ -1196,14 +1314,10 @@
   }
 
   .jump {
-    border-top: 0;
-  }
-
-  .jump-links {
     display: none;
   }
 
-  .jump-progress {
+  .jump-progress:not([hidden]) {
     display: block;
   }
 
@@ -1230,14 +1344,14 @@
     width: 100%;
   }
 
-  .v2-image-line {
-    aspect-ratio: 3;
-  }
-
   .v2-contact-grid,
   .v2-intro,
   .v2-product-text {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-mail-pair {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   }
 
   /* The diagram sits above its words, with larger lettering */
@@ -1304,10 +1418,6 @@
     margin: 4px 0 0;
     border-bottom: 0;
     border-radius: 6px;
-  }
-
-  .v2-mail-pair {
-    grid-template-columns: 1fr;
   }
 
   .v2-beam text {
@@ -1405,8 +1515,116 @@
   --line: #3d433e;
 }
 
+/* A fainter grid than elsewhere, so the words and the form lead. */
 .v2-contact {
+  --grid: #eeefea;
   border-top: 0;
+}
+
+:root[data-theme="dark"] .v2-contact {
+  --grid: #202421;
+}
+
+.journal-pagehead {
+  gap: clamp(12px, 1.3cqw, 18px);
+  padding-block: clamp(24px, 3cqw, 44px) clamp(20px, 2.4cqw, 34px);
+}
+
+.journal-pagehead h1 {
+  font-size: clamp(38px, 6cqw, 82px);
+}
+
+.journal-pagehead p {
+  max-width: 100%;
+}
+
+.journal-draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-block: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.journal-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.journal-cards h2 {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+@container (max-width: 640px) {
+  .journal-cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+}
+
+@container (min-width: 1000px) {
+  .journal-index {
+    display: grid;
+    grid-template-columns: clamp(128px, 13cqw, 176px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 3cqw, 48px);
+    padding-top: 30px;
+  }
+
+  .journal-cards {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+
+  .journal-index .filters {
+    display: grid;
+    gap: 4px;
+    padding: 0 14px 0 0;
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+
+  .journal-index .filters button {
+    min-height: 38px;
+    padding-inline: 12px;
+    border-inline-start: 2px solid transparent;
+  }
+
+  .journal-index .filters .selected {
+    border-inline-start-color: var(--accent);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .journal-results .journal-empty {
+    padding-top: 0;
+  }
+}
+
+.footer-top .brand {
+  gap: 11px;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.footer-top .brand-mark {
+  width: 44px;
+  height: 44px;
+}
+
+@container (max-width: 850px) {
+  .footer-top .brand {
+    gap: 9px;
+    font-size: 26px;
+  }
+
+  .footer-top .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 /* On phones the credit and the formula each keep their own line. */
@@ -1425,4 +1643,22 @@
 
 .v2-credit .accent {
   text-transform: uppercase;
+}
+
+/* On phones these drawings are small, so the number is too. */
+@container (max-width: 600px) {
+  .v2-range .card-number {
+    top: 8px;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+}
+
+/* In the small pictures on phones, these words would be too small to read. */
+@container (max-width: 640px) {
+  .v2-range .v2-discipline-drawing text.is-label {
+    display: none;
+  }
 }
